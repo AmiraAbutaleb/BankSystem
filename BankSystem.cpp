@@ -23,5 +23,5 @@ int main()
 	client.setBalance(s);
 }
 
-//Hi am a comment
-//bgrab//
+//ezayek ya amira
+//ezayk ya fatma
