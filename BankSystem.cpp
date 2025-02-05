@@ -23,4 +23,3 @@ int main()
 	client.setBalance(s);
 }
 
-//Hi Amira 
