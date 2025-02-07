@@ -3,7 +3,6 @@
 using namespace std;
 class Validation
 {
-public:
 	static bool ValidateName(string name)
 	{
 		for (int i = 0; i < name.size(); i++)
@@ -34,6 +33,39 @@ public:
 			return true;
 		}
 		return false;
+	}
+public:
+	static string enterName()
+	{
+		string name;
+		system("cls");
+		cout << "Enter name : ";
+		cin >> name;
+		while (!ValidateName(name))
+		{
+			system("cls");
+			cout << "Invalid name!\n";
+			cout << "Name must be from 5 to 20 alphabetic characters.\n";
+			cout << "Enter name : ";
+			cin >> name;
+		}
+		return name;
+	}
+	static string enterPassword()
+	{
+		string password;
+		system("cls");
+		cout << "Enter password : ";
+		cin >> password;
+		while (!ValidatePassword(password))
+		{
+			system("cls");
+			cout << "Invalid password!\n";
+			cout << "Password must be from 8 to 20 characters'\n" << endl;
+			cout << "Enter password : ";
+			cin >> password;
+		}
+		return password;
 	}
 };
 
