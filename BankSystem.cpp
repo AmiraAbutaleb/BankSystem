@@ -22,7 +22,3 @@ int main()
 
 	client.setBalance(s);
 }
-
-//ezayek ya amira
-//ezayk ya fatma
-//gdeed
