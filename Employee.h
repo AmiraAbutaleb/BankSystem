@@ -16,13 +16,8 @@ public:
     }
 
     void setSalary(double salary) {
-        if (Validation::ValidateSalary(salary)) {
-            this->salary = salary;
-        }
-        else {
-            cout << " Please Enter your salary again " << '\n';
-
-        }
+        Validation::EnterSalary(salary);
+        this->salary = salary;
     }
 
 
@@ -31,9 +26,7 @@ public:
     }
 
     void DisplayInfo() {
-        cout << "Employee Id: " << getId() << '\n';
-        cout << "Employee Name: " << getName() << '\n';
-        cout << "Employee Password: " << getPassword() << '\n';
+        Person::DisplayInfo();
         cout << "Employee Salary: " << salary << '\n';
 
     }
