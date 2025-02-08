@@ -16,7 +16,6 @@ class Client :public Person
 		return true;
 		//later used for login when we have data base
 	}
-	
 public:
 	Client()
 	{
@@ -28,8 +27,19 @@ public:
 	}
 	void setBalance(double balance)
 	{
-		Validation::EnterBalance(balance);
-		this->balance = balance;
+		while (true)
+		{
+			if (Validation::ValidateBalance(balance))
+			{
+				this->balance = balance;
+				return;
+			}
+			else
+			{
+				cout << "Please Enter A Valid Balance !\n";
+				cin >> balance;
+			}
+		}
 	}
 	double getBalance()
 	{
@@ -56,39 +66,66 @@ public:
 	}
 	void deposit(double amount)
 	{
-		Validation::CheckDeposit(amount);
-		balance += amount;
-		cout << "Balance after deposit = " << balance << endl;
-		return;
+		while (true)
+		{
+			if (amount > 0)
+			{
+				balance += amount;
+				return;
+			}
+			else
+			{
+				cout << "Please Enter A Valid Amount to be Deposited\n";
+				cin >> amount;
+			}
+		}
 	}
 	void withdraw(double amount)
 	{
-		if (Validation::CheckWithdraw(amount ,getBalance()))
+		while (true)
 		{
-			balance -= amount;
-			cout << "Balance after withdrawal = " << balance << endl;;
-			return;
+			if (amount > 0 && amount <= balance)
+			{
+				balance -= amount;
+				return;
+			}
+			else
+			{
+				cout << "Please Enter A Valid Amount to be Withdrawn\n";
+				cin >> amount;
+			}
 		}
 	}
 	double checkBalance()
 	{
-		cout << "Current Balance: ";
 		return balance;
 	}
 	void transferTo(Client& c, double amount)
 	{
-		if (Validation::CheckTransfer(amount,getBalance()))
+		while (true)
 		{
-			balance -= amount;
-			c.deposit(amount);
-			cout << "Remaining Balance is: " << balance << endl;
-			return;
+			if (amount > 0 && amount <= balance)
+			{
+				balance -= amount;
+				c.deposit(amount);
+				cout << "Remaining Balance is: " << balance << endl;
+				return;
+			}
+			else
+			{
+				cout << "Amount exceeds the balance \nPlease enter right Amount to transfer!\n";
+				cin >> amount;
+			}
 		}
 	}
 	void DisplayInfo()
 	{
-		Person::DisplayInfo();
+		cout << "Your ID: " << getId() << endl;
+		cout << "Your Name: " << getName() << endl;
+		cout << "Your Password: " << getPassword() << endl;
 		cout << "Your Balance: " << balance << endl;
 	}
+
+
 };
 
