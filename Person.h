@@ -13,10 +13,10 @@ public:
 		name = {};
 		password = {};
 	}
-	Person(int id, string name, string password) : id(id), password(password)
+	Person(int id, string name, string password) : id(id)
 	{
-		if (Validation::ValidateName(name)) 
-			this->name = name;
+		setName(name);
+		setPassword(password);
 	}
 
 	void setId(int id) 
@@ -24,22 +24,12 @@ public:
 			this->id = id;
 	}
 	void setName(string name) {
-		if (Validation::ValidateName(name)) {
-			this->name = name;
-		}
-		else {
-			cout << "Please Enter Your Name Again" << endl;
-		}
-
+		Validation::EnterName(name);
+		this->name = name;
 	}
 	void setPassword(string password) {
-		if (Validation::ValidatePassword(password)) {
-			this->password = password;
-		}
-		else {
-			cout << "Please Enter Your Password Again" << endl;
-		}
-
+		Validation::EnterPassword(password);
+		this->password = password;
 	}
 
 	int getId() {
@@ -52,7 +42,12 @@ public:
 		return password;
 	}
 
-	virtual void DisplayInfo() = 0;
+	void DisplayInfo()
+	{
+		cout << "Your ID: " << getId() << endl;
+		cout << "Your Name: " << getName() << endl;
+		cout << "Your Password: " << getPassword() << endl;
+	}
 
 };
 
