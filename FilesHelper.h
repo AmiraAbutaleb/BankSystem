@@ -1,5 +1,6 @@
 #pragma once
 #include "Client.h"
+#include "Parser.h"
 #include "Employee.h"
 #include "Admin.h"
 #include <fstream>
