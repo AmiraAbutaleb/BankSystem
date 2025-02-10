@@ -24,5 +24,7 @@ int main()
 	cout << "===============\n";
 	cl.withdraw(2500);
 	cout << "===============\n";
-	c.transferTo(cl,-6);
+	//c.transferTo(cl,-6);
+
+	
 }
