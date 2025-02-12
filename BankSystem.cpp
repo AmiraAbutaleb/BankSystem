@@ -10,6 +10,8 @@
 #include "EmployeeManager.h"
 #include "AdminManager.h"
 #include "Screens.h"
+#include "FilesHelper.h"
+#include "Parser.h"
 using namespace std;
 int main()
 {
