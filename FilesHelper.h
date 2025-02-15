@@ -90,7 +90,7 @@ public:
 	static void getEmployees() {
 		fstream file;
 		string line;
-		file.open("Employee.txt", ios::in);
+		file.open("Employees.txt", ios::in);
 		if (file.is_open()) {
 			while (getline(file, line)) {
 				Employee e = Parser::parseToEmployee(line);
@@ -107,7 +107,7 @@ public:
 	static void getAdmins() {
 		fstream file;
 		string line;
-		file.open("Admins.txt", ios::in);
+		file.open("Admin.txt", ios::in);
 		if (file.is_open()) {
 			while (getline(file, line)) {
 				Admin a = Parser::parseToAdmin(line);
