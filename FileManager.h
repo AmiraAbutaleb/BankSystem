@@ -45,7 +45,7 @@ public:
 
 	void removeAllClients()
 	{
-		FilesHelper::clearFile("Clients.txt","ClientLastID.txt");
+		FilesHelper::clearFile("Clients.txt","lastClientId.txt");
 	}
 
 	void removeAllEmployees()
@@ -55,6 +55,6 @@ public:
 
 	void removeAllAdmins()
 	{
-		FilesHelper::clearFile("Admin.txt", "AdminLastID.txt");
+		FilesHelper::clearFile("Admins.txt", "AdminLastID.txt");
 	}
 };
