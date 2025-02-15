@@ -55,6 +55,6 @@ public:
 
 	void removeAllAdmins()
 	{
-		FilesHelper::clearFile("Admins.txt", "AdminLastID.txt");
+		FilesHelper::clearFile("Admin.txt", "AdminLastID.txt");
 	}
 };
