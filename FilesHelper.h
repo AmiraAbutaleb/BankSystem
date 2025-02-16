@@ -80,6 +80,8 @@ public:
 				c.DisplayInfo();
 			}
 			file.close();
+			cout << string(100, '=') << endl;
+
 		}
 		else 
 		{

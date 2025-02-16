@@ -16,6 +16,8 @@ class FileManager : public DataSourceInterface
 public:
 	void addClient(Client c)
 	{
+		int id = FilesHelper::getLast("lastClientId.txt") + 1;
+		c.setId(id);
 		FilesHelper::saveClient(c);
 	}
 
