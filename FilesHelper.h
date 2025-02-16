@@ -46,7 +46,7 @@ public:
 		if (file.is_open()) {
 			file << c.getId() << "|" << c.getName() << "|" << c.getPassword() << "|" << c.getBalance() << endl;
 			file.close();
-			saveLast("Clients.txt", c.getId());
+			saveLast("lastClientId.txt", c.getId());
 		}
 		else
 		{
@@ -62,7 +62,7 @@ public:
 			file << e.getId() << "|" << e.getName() << "|" 
 				 << e.getPassword() << "|" << e.getSalary() << endl;
 			file.close();
-			saveLast(fileName, stoi(lastIdFile));
+			saveLast(lastIdFile, e.getId());
 		}
 		else
 		{
@@ -90,7 +90,7 @@ public:
 	static void getEmployees() {
 		fstream file;
 		string line;
-		file.open("Employee.txt", ios::in);
+		file.open("Employees.txt", ios::in);
 		if (file.is_open()) {
 			while (getline(file, line)) {
 				Employee e = Parser::parseToEmployee(line);
@@ -107,7 +107,7 @@ public:
 	static void getAdmins() {
 		fstream file;
 		string line;
-		file.open("Admins.txt", ios::in);
+		file.open("Admin.txt", ios::in);
 		if (file.is_open()) {
 			while (getline(file, line)) {
 				Admin a = Parser::parseToAdmin(line);
