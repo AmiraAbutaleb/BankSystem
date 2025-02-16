@@ -27,9 +27,7 @@ public:
 
     void DisplayInfo() {
         Person::DisplayInfo();
-        cout << setw(15) << salary
-             << endl;
-        //cout << "Employee Salary: " << salary << '\n';
+        cout << "Employee Salary: " << salary << '\n';
 
     }
 

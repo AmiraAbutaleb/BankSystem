@@ -92,9 +92,7 @@ public:
 	void DisplayInfo()
 	{
 		Person::DisplayInfo();
-		cout << setw(15) << balance
-			 << endl;
-		//cout << "Your Balance: " << balance << endl;
+		cout << "Your Balance: " << balance << endl;
 	}
 };
 

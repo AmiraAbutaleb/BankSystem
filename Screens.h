@@ -3,8 +3,6 @@
 #include <windows.h>
 #undef max
 using namespace std;
-
-
 class Screens
 {
 public:
