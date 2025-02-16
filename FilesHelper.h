@@ -62,7 +62,11 @@ public:
 			file << e.getId() << "|" << e.getName() << "|" 
 				 << e.getPassword() << "|" << e.getSalary() << endl;
 			file.close();
+
+			saveLast(fileName, e.getId());
+
 			saveLast(lastIdFile, e.getId());
+
 		}
 		else
 		{
@@ -80,6 +84,8 @@ public:
 				c.DisplayInfo();
 			}
 			file.close();
+			cout << string(100, '=') << endl;
+
 		}
 		else 
 		{

@@ -1,6 +1,9 @@
 #pragma once
 #include <iostream>
 #include "Validation.h"
+#include <iomanip>
+
+
 using namespace std;
 class Person
 {
@@ -42,11 +45,16 @@ public:
 		return password;
 	}
 
+
+
 	void DisplayInfo()
 	{
-		cout << "Your ID: " << getId() << endl;
+		cout << setw(15) << getId()
+			<< setw(45) << getName()
+			<< setw(15) << getPassword();
+		/*cout << "Your ID: " << getId() << endl;
 		cout << "Your Name: " << getName() << endl;
-		cout << "Your Password: " << getPassword() << endl;
+		cout << "Your Password: " << getPassword() << endl;*/
 	}
 
 };

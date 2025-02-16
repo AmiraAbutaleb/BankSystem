@@ -1,4 +1,5 @@
 #pragma once
+
 #include <iostream>
 #include <vector>
 #include <fstream>
@@ -15,12 +16,18 @@ class FileManager : public DataSourceInterface
 public:
 	void addClient(Client c)
 	{
+		int id = FilesHelper::getLast("lastClientId.txt") + 1;
+		c.setId(id);
+
 		FilesHelper::saveClient(c);
 	}
 
 	void addEmployee(Employee e)
 	{
+		FilesHelper::saveEmployee("Employees.txt", "EmployeeLastID.txt", e);
+
 		FilesHelper::saveEmployee("Employees.txt","EmployeeLastID.txt", e);
+
 	}
 
 	void addAdmin(Admin a)
@@ -32,7 +39,6 @@ public:
 	{
 		FilesHelper::getClients();
 	}
-	
 	void getAllEmployees()
 	{
 		FilesHelper::getEmployees();
@@ -45,7 +51,11 @@ public:
 
 	void removeAllClients()
 	{
+
+		FilesHelper::clearFile("Clients.txt", "lastClientId.txt");
+
 		FilesHelper::clearFile("Clients.txt","lastClientId.txt");
+
 	}
 
 	void removeAllEmployees()
