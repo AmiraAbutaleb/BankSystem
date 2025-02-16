@@ -12,12 +12,19 @@
 #include "Screens.h"
 #include "FilesHelper.h"
 #include "Parser.h"
+#include "FileManager.h"
 using namespace std;
 int main()
 {
 	//Screens::runApp();
+	FileManager f;
 	Client cl(1,"amira","shde5f5sf",5000);
 	Client c(2,"randa","dhukjhde54",7000);
+
+	FilesHelper::saveClient(cl);
+	f.addClient(c);
+
+
 	cl.DisplayInfo();
 	cout << "===============\n";
 	c.DisplayInfo();
