@@ -2,6 +2,9 @@
 #include <iostream>
 #include "Person.h"
 #include "Validation.h"
+#include "FileManager.h"
+#include "FilesHelper.h"
+
 using namespace std;
 class Client :public Person
 {
@@ -26,6 +29,7 @@ public:
 	{
 		setBalance(balance);
 	}
+
 	void setBalance(double balance)
 	{
 		Validation::EnterBalance(balance);
